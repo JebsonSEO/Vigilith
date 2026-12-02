@@ -82,23 +82,55 @@ The Builder of Vigilith.
 
 Vigilith is an independently developed security operations platform built to demonstrate practical expertise in cybersecurity, SOC operations, AWS cloud security, detection engineering and incident response.
 
-## AWS Service Access Limitations
+## AWS Security Integration Status and Account Access Limitations
 
-Practical integration with certain AWS security services is currently blocked by service-access restrictions encountered during development.
+Vigilith includes an AWS cloud security monitoring component designed to provide visibility into cloud activity, security events, and potential threats across AWS environments.
 
-The following API requests returned `SubscriptionRequiredException`:
+During Module 3 development, practical implementation and integration were carried out using the AWS services accessible to the development account.
 
-- **Amazon GuardDuty:** Detector-listing requests.
-- **Amazon Inspector:** Findings-listing requests.
+### Successfully Implemented
 
-The underlying cause of these service-level responses has not been established. IAM permission checks were also investigated separately; an IAM permission issue should not be assumed to explain or resolve the subscription exception.
+The following AWS services received practical implementation:
 
-### Current Impact
+- **AWS CloudTrail:** Configured for AWS account activity logging and audit visibility.
+- **Amazon CloudWatch:** Used for cloud monitoring and log visibility.
 
-- Practical GuardDuty and Inspector API integration is blocked pending resolution of AWS service access.
-- Theoretical study and security-service design work have been completed.
-- Wazuh synthetic event testing has been used to validate relevant detection-rule matching.
-- Synthetic test results demonstrate rule-matching behaviour only; they do not establish successful live AWS event ingestion.
-- Live integration with these services will remain unverified until actual AWS service access and event ingestion can be tested.
+CloudTrail log collection was also configured for Wazuh integration, providing a foundation for centralised cloud security monitoring.
 
-These restrictions are external development constraints. They do not, by themselves, establish a defect in Vigilith's detection architecture.
+### AWS Services Restricted by Account Access
+
+Attempts to practically access and implement several additional AWS security services encountered subscription-related access errors.
+
+Affected services include:
+
+- **Amazon GuardDuty:** Threat detection and security findings.
+- **Amazon Macie:** Sensitive data discovery and data security monitoring.
+- **Amazon Inspector:** Vulnerability and exposure assessment.
+- **AWS Security Hub:** Centralised security findings and security posture management.
+- **Other affected AWS security services:** Subject to the same account/service access restrictions encountered during development.
+
+API requests to the affected services returned subscription-related exceptions, including `SubscriptionRequiredException`.
+
+These responses indicate that the development account currently lacks the required service access or subscription entitlement for the affected services. The restrictions are not treated as ordinary IAM permission errors, and granting additional IAM permissions alone is not assumed to resolve them.
+
+### Development Impact
+
+The access restrictions prevent further practical implementation and live integration of the affected services within the current AWS account.
+
+The following distinctions apply:
+
+- Theoretical study and security architecture coverage for the affected services have been completed.
+- Practical CloudTrail and CloudWatch implementation has been completed.
+- Wazuh synthetic event testing has been used to validate relevant detection-rule behaviour.
+- Synthetic testing does not constitute live ingestion of GuardDuty, Inspector, Macie or Security Hub findings.
+- Live integration with the restricted services remains unimplemented and unverified.
+
+### Project Status
+
+The AWS access restrictions are an external development constraint affecting the scope of practical cloud security integration.
+
+They do not represent a completed integration, nor do they establish a defect in Vigilith's detection architecture.
+
+Further implementation of the affected AWS security services is deferred until the necessary account access and service entitlements become available.
+
+Vigilith's development will continue with the components and capabilities that can be implemented and validated within the available environment.
