@@ -76,4 +76,29 @@ Credentials, private keys, sensitive logs, personal information and confidential
 
 ## Author
 
-An integrated security operations platform developed to demonstrate practical capabilities in cybersecurity, SOC operations, cloud security, detection engineering and incident response.
+**Arowojebe Sheriffdeen Adekunle (Jebson)**
+
+The Builder of Vigilith.
+
+Vigilith is an independently developed security operations platform built to demonstrate practical expertise in cybersecurity, SOC operations, AWS cloud security, detection engineering and incident response.
+
+## AWS Service Access Limitations
+
+Practical integration with certain AWS security services is currently blocked by service-access restrictions encountered during development.
+
+The following API requests returned `SubscriptionRequiredException`:
+
+- **Amazon GuardDuty:** Detector-listing requests.
+- **Amazon Inspector:** Findings-listing requests.
+
+The underlying cause of these service-level responses has not been established. IAM permission checks were also investigated separately; an IAM permission issue should not be assumed to explain or resolve the subscription exception.
+
+### Current Impact
+
+- Practical GuardDuty and Inspector API integration is blocked pending resolution of AWS service access.
+- Theoretical study and security-service design work have been completed.
+- Wazuh synthetic event testing has been used to validate relevant detection-rule matching.
+- Synthetic test results demonstrate rule-matching behaviour only; they do not establish successful live AWS event ingestion.
+- Live integration with these services will remain unverified until actual AWS service access and event ingestion can be tested.
+
+These restrictions are external development constraints. They do not, by themselves, establish a defect in Vigilith's detection architecture.
